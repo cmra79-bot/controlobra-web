@@ -85,7 +85,7 @@ const bloques = [
 const jsonldFinal = bloques.length ? (bloques.length === 1 ? bloques[0] : bloques) : null
 const ogImage = new URL(ogPath, site).href
 const ogVideoUrl = ogVideo ? new URL(ogVideo.url, site).href : null
-const APP = 'https://app.controlobra.ai'
+const APP = 'https://precios.controlobra.ai'
 // Botón "compartir por WhatsApp": abre WhatsApp con el mensaje + link ya listos.
 const shareText = `${title}\n👉 ${canonical}\n\nPrecios reales de construcción en RD, gratis. Compartilo con quien esté construyendo 👷`
 const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
@@ -193,7 +193,7 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
     (function () {
       try {
         var desde = location.pathname
-        document.querySelectorAll('a[href^="https://app.controlobra.ai"]').forEach(function (a) {
+        document.querySelectorAll('a[href^="https://precios.controlobra.ai"], a[href^="https://app.controlobra.ai"]').forEach(function (a) {
           var u = new URL(a.href)
           if (u.searchParams.has('utm_source')) return
           u.searchParams.set('utm_source', 'controlobra')

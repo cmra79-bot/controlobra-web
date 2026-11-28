@@ -149,7 +149,7 @@ const CATALOGO = [
   <p class="eyebrow">Precios de construcción · República Dominicana</p>
   <h1>{data.h1}</h1>
   <p class="lead">{data.intro}</p>
-  <BotonApp href={`https://app.controlobra.ai/precios-obra?q=${encodeURIComponent((data.queries && data.queries[0]) || data.nombre)}`} texto={`Ver precios de ${data.nombre.toLowerCase()} por zona y suplidor`} />
+  <BotonApp href={`https://precios.controlobra.ai/precios-obra?q=${encodeURIComponent((data.queries && data.queries[0]) || data.nombre)}`} texto={`Ver precios de ${data.nombre.toLowerCase()} por zona y suplidor`} />
 
   <NotaMoneda />
   {data.nProductos > 0 ? (
@@ -223,7 +223,7 @@ const CATALOGO = [
   ) : (
     <div class="empty">
       <p>Todavía no hay precios de {data.nombre.toLowerCase()} reportados en el catálogo.
-      ¿Conocés el precio? <a href="https://app.controlobra.ai/precios-obra/sugerir">Aportalo acá</a> y ayudás a toda la comunidad.</p>
+      ¿Conocés el precio? <a href="https://precios.controlobra.ai/precios-obra/sugerir">Aportalo acá</a> y ayudás a toda la comunidad.</p>
     </div>
   )}
 
@@ -254,7 +254,7 @@ const CATALOGO = [
     </section>
   )}
 
-  <CtaCalculadora link={`https://app.controlobra.ai/precios-obra?q=${encodeURIComponent((data.queries && data.queries[0]) || data.nombre)}`} linkTexto={`o compara precios de ${data.nombre.toLowerCase()} por zona ↗`} />
+  <CtaCalculadora link={`https://precios.controlobra.ai/precios-obra?q=${encodeURIComponent((data.queries && data.queries[0]) || data.nombre)}`} linkTexto={`o compara precios de ${data.nombre.toLowerCase()} por zona ↗`} />
 
   <AnalisisRelacionados titulo={`Partidas que llevan ${data.nombre.toLowerCase()}`} sub="Análisis de precio unitario con su dibujo y lo que incluye." lista={usan.lista} total={usan.total} />
 

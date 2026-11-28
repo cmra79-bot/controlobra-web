@@ -8,7 +8,7 @@ const fmt = (v) => Number.isFinite(v) ? v.toLocaleString('es-DO', { maximumFract
 const title = 'Metodología · cómo calculamos los precios de construcción en RD'
 const description = 'Cómo se recopilan, actualizan y calculan los precios de construcción de ControlObra: datos de la comunidad técnica de RD, por zona, con precio típico (mediana) y rango.'
 
-const APP = 'https://app.controlobra.ai/precios-obra'
+const APP = 'https://precios.controlobra.ai/precios-obra'
 const zonasProv = ZONAS.map((z) => ({
   ...z,
   provs: provincias.filter((p) => p.zonaId === z.id).map((p) => p.nombre),

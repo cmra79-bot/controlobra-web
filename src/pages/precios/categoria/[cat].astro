@@ -25,7 +25,7 @@ const description = `Precios de ${data.nombre.toLowerCase()} en RD por zona (Nor
 // Otras categorías del mismo tipo, para enlaces internos.
 const cats = await getCategorias()
 const relacionadas = cats.filter((c) => c.tipo === data.tipo && c.slug !== cat).slice(0, 8)
-const APP = 'https://app.controlobra.ai/precios-obra'
+const APP = 'https://precios.controlobra.ai/precios-obra'
 ---
 <PrecioLayout title={title} description={description} canonicalPath={`/precios/categoria/${data.slug}/`} breadcrumbs={[
   { nombre: 'Inicio', path: '/' },
@@ -40,7 +40,7 @@ const APP = 'https://app.controlobra.ai/precios-obra'
     <span class="tipo" style={`--tc:${tipo.color};--tb:${tipo.bg}`}>{tipo.label}</span>
     <h1>Precios de {data.nombre.toLowerCase()} en República Dominicana</h1>
     <p class="lead">Precios de {data.nombre.toLowerCase()} en RD por zona (Cibao Norte, Sur y Este), según los reportes de la comunidad técnica de Precios Obra.</p>
-  <BotonApp href={`https://app.controlobra.ai/precios-obra?fam=${data.famId}`} texto={`Ver los ${data.total} productos de ${data.nombre.toLowerCase()} en la app`} />
+  <BotonApp href={`https://precios.controlobra.ai/precios-obra?fam=${data.famId}`} texto={`Ver los ${data.total} productos de ${data.nombre.toLowerCase()} en la app`} />
     <NotaMoneda />
     <div class="badge"><span class="dot"></span> Actualizado {data.actualizado} · {data.total} productos con precio</div>
   </div>
@@ -58,7 +58,7 @@ const APP = 'https://app.controlobra.ai/precios-obra'
     )}
   </section>
 
-  <CtaCalculadora link={`https://app.controlobra.ai/precios-obra?fam=${data.famId}`} linkTexto={`o mira los ${data.total} productos en la app ↗`} />
+  <CtaCalculadora link={`https://precios.controlobra.ai/precios-obra?fam=${data.famId}`} linkTexto={`o mira los ${data.total} productos en la app ↗`} />
 
   <AnalisisRelacionados titulo={`Partidas que llevan ${data.nombre.toLowerCase()}`} lista={usan.lista} total={usan.total} />
 
