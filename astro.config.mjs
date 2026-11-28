@@ -62,7 +62,7 @@ function redireccionesAnalisis() {
           ]),
           '/precios-obra/precios/* /precios/ 301',
           // Cualquier otra ruta de la app que llegue acá por error vuelve a la app.
-          '/precios-obra/* https://app.controlobra.ai/precios-obra/:splat 302',
+          '/precios-obra/* https://precios.controlobra.ai/precios-obra/:splat 302',
         ]
         await writeFile(new URL('_redirects', dir), lineas.join('\n') + '\n', 'utf8')
         console.log(`[analisis] _redirects con ${partidas.length} páginas viejas → /analisis/`)

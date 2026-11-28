@@ -19,7 +19,7 @@ import { readFile } from 'node:fs/promises'
 // `ANALISIS_URL` permite probar en local con un archivo (ruta) o con otra URL.
 const ORIGEN = (process.env.ANALISIS_URL || 'https://app.controlobra.ai/precios-obra/analisis-publico.json').trim()
 
-export const APP = 'https://app.controlobra.ai'
+export const APP = 'https://precios.controlobra.ai'
 
 // Igual que precios.js: en el build de producción quedarse sin datos rompe el
 // build (Cloudflare deja en línea el último deploy bueno) en vez de publicar

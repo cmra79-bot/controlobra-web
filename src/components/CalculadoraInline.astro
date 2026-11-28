@@ -14,7 +14,7 @@
  * indirectos, lo que esta no hace).
  */
 const { rendimiento, precio, unidad, nombre } = Astro.props
-const CALC = 'https://app.controlobra.ai/precios-obra/calculadora'
+const CALC = 'https://precios.controlobra.ai/precios-obra/calculadora'
 ---
 <section class="mc" data-por={rendimiento.porUnidad} data-precio={precio}
          data-dec={rendimiento.decimales ?? 0} data-extra={rendimiento.extra ?? 1}>

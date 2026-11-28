@@ -20,7 +20,7 @@ const description = `${data.intro} ${data.mostrados} de ${data.total} ${data.nom
 
 // Enlaces a los otros resúmenes por tipo.
 const otros = Object.values(TIPO_RESUMEN).filter((v) => v.slug !== tipo)
-const APP = 'https://app.controlobra.ai/precios-obra'
+const APP = 'https://precios.controlobra.ai/precios-obra'
 ---
 <PrecioLayout title={title} description={description} canonicalPath={`/precios/resumen/${tipo}/`} breadcrumbs={[
   { nombre: 'Inicio', path: '/' },
@@ -35,7 +35,7 @@ const APP = 'https://app.controlobra.ai/precios-obra'
     <span class="tipo" style={`--tc:${est.color};--tb:${est.bg}`}>{est.label}</span>
     <h1>Precios de {data.nombre} en República Dominicana</h1>
     <p class="lead">{data.intro}</p>
-  <BotonApp href="https://app.controlobra.ai/precios-obra" texto="Buscar cualquier precio en la app" />
+  <BotonApp href="https://precios.controlobra.ai/precios-obra" texto="Buscar cualquier precio en la app" />
     <NotaMoneda />
     <div class="badge"><span class="dot"></span> Actualizado {data.actualizado} · {data.mostrados} principales de {data.total} con precio</div>
   </div>
