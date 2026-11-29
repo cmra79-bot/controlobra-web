@@ -385,16 +385,19 @@
     // El logo se ve quieto desde el primer instante. La pelota que se convierte en el logo
     // (index.html, .lg.pelota / mPelota) solo entra si su tira ya está descargada a tiempo:
     // si no, antes quedaba un hueco donde va el logo durante toda la intro.
+    // Se espera la tira hasta 0,9 s (la intro base dura 1,05 s) para que la pelota entre casi siempre.
     var n = pre.querySelector('.fx-pre-n'), i0 = performance.now(), DUR = 1050;
+    var k0 = 0;
     var tira = new Image();
     tira.onload = function () {
-      if (performance.now() - i0 > 350 || !pre.isConnected) return;
+      if (performance.now() - i0 > 900 || pre.classList.contains('out') || !pre.isConnected) return;
       pre.querySelector('.lg').classList.add('pelota');
-      i0 = performance.now(); DUR = 2150; // lo que dura la pelota
+      // La intro sigue 2,15 s más (lo que dura la pelota) sin que el contador retroceda.
+      k0 = clamp((performance.now() - i0) / DUR, 0, 1); i0 = performance.now(); DUR = 2150;
     };
     tira.src = '/assets/logo-pelota-120.webp';
     (function count(now) {
-      var k = clamp((now - i0) / DUR, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      var k = clamp(k0 + (1 - k0) * (now - i0) / DUR, 0, 1), e = 1 - Math.pow(1 - k, 3);
       n.textContent = String(Math.round(e * 100)).padStart(3, '0');
       pre.style.setProperty('--k', e);
       if (k < 1) requestAnimationFrame(count);
