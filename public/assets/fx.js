@@ -366,7 +366,7 @@
 
   /* ════════════════════ 7. FIRMA: intro, cursor, botones magnéticos, marquesina ════════════════════ */
 
-  /* 7a. Intro (solo la primera visita de la sesión, ~1.1 s). El contenido ya está
+  /* 7a. Intro (solo la primera visita de la sesión, ~2.2 s). El contenido ya está
      pintado debajo: la cortina solo se levanta. */
   var heroIn = hero && hero.querySelector('.hero-in');
   function heroEntrance() { if (hero) hero.classList.add('fx-entered'); }
@@ -382,7 +382,7 @@
       '<div class="nm">MANESTRO<small>P · R · O</small></div>' +
       '</div><div class="fx-pre-row"><span class="fx-pre-n">000</span><span class="fx-pre-bar"><i></i></span><span class="fx-pre-t">ERP · IA · OBRA</span></div></div>';
     document.body.appendChild(pre);
-    var n = pre.querySelector('.fx-pre-n'), i0 = performance.now(), DUR = 1050;
+    var n = pre.querySelector('.fx-pre-n'), i0 = performance.now(), DUR = 2150; // lo que dura la pelota que se convierte en el logo (index.html, mPelota)
     (function count(now) {
       var k = clamp((now - i0) / DUR, 0, 1), e = 1 - Math.pow(1 - k, 3);
       n.textContent = String(Math.round(e * 100)).padStart(3, '0');
