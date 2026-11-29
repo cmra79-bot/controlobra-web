@@ -245,7 +245,7 @@
     function fill() {
       if (filled) return;
       filled = true;
-      av.style.backgroundImage = 'url(/assets/favicon-180.png)';
+      av.style.backgroundImage = 'url(/assets/favicon-180.png?v=20261129)';
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       body.innerHTML = '<div class="mwa-typing" aria-hidden="true"><b></b><b></b><b></b></div>';
       timer = setTimeout(function () {

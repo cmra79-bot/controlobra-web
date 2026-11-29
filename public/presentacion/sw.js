@@ -12,12 +12,12 @@
    - Los videos se piden por pedazos (Range): se responden con 206 cortando el
      archivo guardado, si no el navegador no los reproduce desde la caché.
    - Si se cambian los archivos de la lista, subir VERSION. */
-const VERSION = 'presentacion-v1';
+const VERSION = 'presentacion-v2';
 const PAGINA = '/presentacion/';
 const ARCHIVOS = [
   PAGINA,
-  '/favicon.ico',
-  '/assets/favicon-32.png',
+  '/favicon.ico?v=20261129',
+  '/assets/favicon-32.png?v=20261129',
   '/assets/logo-manestro-512.png',
   '/assets/fx-net.js',
   '/assets/fonts/landing.css',
