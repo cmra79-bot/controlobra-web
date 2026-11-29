@@ -221,6 +221,18 @@
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none}
   .brand .lg{width:36px; height:36px; position:relative; transition: transform .28s ease}
   .nav.scrolled .brand .lg{ transform: scale(.94) }
+  /* Logo en la intro: una pelota naranja cae, da tres rebotes girando y queda convertida en el
+     logo original (último cuadro = la imagen del logo, sin tocar). Tira de 60 cuadros, 2 s,
+     render de Blender con fondo transparente. Idea de Carlos, 29-nov-2026. */
+  @keyframes mPelota{from{background-position:0% 0}to{background-position:100% 0}}
+  @media (prefers-reduced-motion: no-preference){
+    .fx-pre-brand .lg{position:relative}
+    .fx-pre-brand .lg img{opacity:0}
+    .fx-pre-brand .lg::before{content:""; position:absolute; left:-10%; width:120%; bottom:0; height:175%; pointer-events:none;
+      background:url(/assets/logo-pelota-200.webp) 0 0/6000% 100% no-repeat;
+      filter: drop-shadow(0 10px 34px rgba(242,107,31,.45));
+      animation: mPelota 2s steps(60, jump-none) .1s 1 both}
+  }
   .brand .lg img{width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 8px 22px rgba(242,107,31,.35))}
   .brand .nm{
     font-size:14px; font-weight:900; letter-spacing:.04em; line-height:1;

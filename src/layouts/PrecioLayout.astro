@@ -155,7 +155,7 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
   <header class="topbar">
     <div class="wrap bar">
       <a class="brand" href="/precios/">
-        <img src="/assets/logo-icon-128.webp" alt="" width="38" height="38" />
+        <span class="lg"><img src="/assets/logo-icon-128.webp" alt="" width="38" height="38" /></span>
         <span class="brand-tx">Precios Obra<small>REPÚBLICA DOMINICANA</small></span>
       </a>
       <nav class="nav">
@@ -203,6 +203,17 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
         })
       } catch (e) {}
     })()
+  </script>
+  <script is:inline>
+    /* Logo: al llegar, una pelota naranja cae, rebota y queda convertida en el logo (una sola vez). */
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const lg = document.querySelector('.topbar .brand .lg'); if (!lg) return;
+      const pre = new Image();
+      pre.onload = () => { lg.classList.add('cae'); };
+      pre.src = '/assets/logo-pelota-120.webp';
+      lg.addEventListener('animationend', () => lg.classList.remove('cae'));
+    })();
   </script>
 </body>
 </html>
@@ -302,6 +313,15 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
   .bar { display: flex; align-items: center; justify-content: space-between; height: 66px; }
   .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
   .brand img { display: block; }
+  /* Logo: al llegar, una pelota naranja cae, rebota y queda convertida en el logo original
+     (tira de 60 cuadros, 2 s, render de Blender con fondo transparente). */
+  .brand .lg { display: block; position: relative; width: 38px; height: 38px; flex-shrink: 0; }
+  .brand .lg img { width: 100%; height: 100%; }
+  .brand .lg.cae img { opacity: 0; }
+  .brand .lg.cae::before { content: ""; position: absolute; left: -10%; width: 120%; bottom: 0; height: 175%; pointer-events: none;
+    background: url(/assets/logo-pelota-120.webp) 0 0 / 6000% 100% no-repeat;
+    animation: mPelota 2s steps(60, jump-none) 1 both; }
+  @keyframes mPelota { from { background-position: 0% 0; } to { background-position: 100% 0; } }
   .brand-tx { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -.02em; line-height: 1; color: #fff; display: flex; flex-direction: column; gap: 3px; }
   .brand-tx small { font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 8.5px; letter-spacing: .14em; color: var(--muted); }
   .nav { display: flex; align-items: center; gap: 22px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); font-family: 'Manrope', sans-serif; }
@@ -340,7 +360,7 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
      seguir esta misma densidad (WEB.md §8). */
   body { line-height: 1.5; }
   .bar { height: 54px; }
-  .brand img { width: 32px; height: 32px; }
+  .brand .lg, .brand img { width: 32px; height: 32px; }
   main.wrap .crumb { padding-top: 12px; font-size: 12px; }
   main.wrap .eyebrow { margin-top: 10px; }
   main.wrap h1 { font-size: clamp(24px, 4.4vw, 34px); line-height: 1.12; margin-top: 6px; }
