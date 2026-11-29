@@ -234,6 +234,16 @@
       animation: mPelota 2s steps(60, jump-none) .1s 1 both}
   }
   .brand .lg img{width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 8px 22px rgba(242,107,31,.35))}
+
+  /* Logo del encabezado: cada 5 s gira (pelota naranja) y vuelve a mostrarse el logo original.
+     Tira de 48 cuadros (1,6 s); el primero y el último son la imagen del logo, sin tocar.
+     La clase .gira la pone el script del final cuando la tira ya cargó. Pedido de Carlos, 29-nov-2026. */
+  .nav .brand .lg.gira img{opacity:0}
+  .nav .brand .lg.gira::before{content:""; position:absolute; left:-10%; width:120%; bottom:0; height:120%; pointer-events:none;
+    background:url(/assets/logo-giro-80.webp) 0 0/4800% 100% no-repeat;
+    filter:drop-shadow(0 8px 22px rgba(242,107,31,.35));
+    animation: mGiro 5s 3.4s infinite backwards}
+  @keyframes mGiro{0%{background-position:0% 0; animation-timing-function:steps(48, jump-none)} 32%,100%{background-position:100% 0}}
   .brand .nm{
     font-size:14px; font-weight:900; letter-spacing:.04em; line-height:1;
     color: var(--ink);
@@ -3890,5 +3900,15 @@ document.head.appendChild(_demoStyle);
 <script src="/assets/video-demo.js" defer></script>
 <script src="/assets/demo3d.js" defer></script>
 <script src="/assets/wa-widget.js" defer></script>
+<script>
+/* Logo del encabezado: gira cada 5 s (ver .lg.gira en el CSS). Solo si no se pidió reducir movimiento. */
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lg = document.querySelector('.nav .brand .lg'); if (!lg) return;
+  var pre = new Image();
+  pre.onload = function(){ lg.classList.add('gira'); };
+  pre.src = '/assets/logo-giro-80.webp';
+})();
+</script>
 </body>
 </html>
