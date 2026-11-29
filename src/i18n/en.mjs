@@ -36,7 +36,7 @@ export const RAW = [
   ['<meta property="og:description" content="Presupuesto, control, obra y flujo de caja en una sola herramienta con IA. Diseñado para constructoras de vivienda en LATAM."/>',
    '<meta property="og:description" content="Estimating, cost control, field management and cash flow in one AI-powered platform. Built for homebuilders in Latin America and the Caribbean."/>'],
   [`<meta property="og:url" content="${SITE}/"/>`, `<meta property="og:url" content="${SITE}/en/"/>`],
-  ['og-manestro-v2.jpg', 'og-manestro-en.jpg'],
+  ['og-manestro-v3.jpg', 'og-manestro-en.jpg'],
   ['<meta property="og:image:alt" content="Manestro Pro — El ERP profesional con IA para constructoras"/>',
    '<meta property="og:image:alt" content="Manestro Pro — The AI-powered construction ERP"/>'],
   ['<meta name="twitter:title" content="Manestro Pro — ERP con IA para constructoras"/>',

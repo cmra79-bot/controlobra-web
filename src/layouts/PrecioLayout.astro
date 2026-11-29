@@ -24,7 +24,7 @@ const {
   // índice de precios, que ya es la portada de todo eso.
   sinFranja = false,
   // Imagen al compartir (WhatsApp, Facebook…), 1200×630. Cada guía trae la suya.
-  ogImage: ogPath = '/assets/og-precios-v2.jpg',
+  ogImage: ogPath = '/assets/og-precios-v3.jpg',
   // Video al compartir ({ url, width, height }). Facebook, LinkedIn y Telegram
   // lo pueden reproducir en la vista previa; WhatsApp sigue usando la imagen.
   ogVideo = null,
@@ -114,13 +114,7 @@ const waShare = 'https://wa.me/?text=' + encodeURIComponent(shareText)
   <meta property="og:image:secure_url" content={ogImage} />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content={tituloFinal} />
-  {ogVideoUrl && <>
-    <meta property="og:video" content={ogVideoUrl} />
-    <meta property="og:video:secure_url" content={ogVideoUrl} />
-    <meta property="og:video:type" content="video/mp4" />
-    <meta property="og:video:width" content={String(ogVideo.width)} />
-    <meta property="og:video:height" content={String(ogVideo.height)} />
-  </>}
+  {/* Sin og:video: WhatsApp deja la vista previa vacía cuando lo trae (Carlos, 29-nov-2026). */}
   <meta name="twitter:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={tituloFinal} />
