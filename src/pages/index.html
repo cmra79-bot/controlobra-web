@@ -146,7 +146,11 @@
     --muted:#9AA1AB; --muted-2:#7C8290;
   }
   *{box-sizing:border-box}
-  html,body{margin:0; padding:0; overflow-x:hidden; scroll-behavior:smooth}
+  /* overflow-x:clip (no hidden): hidden convierte a <body> en contenedor de scroll y el menú
+     .nav (sticky) deja de quedarse fijo arriba. clip recorta igual sin romper el sticky. */
+  html,body{margin:0; padding:0; overflow-x:hidden; overflow-x:clip; scroll-behavior:smooth}
+  /* con el menú fijo, los saltos a secciones (#demo, #faq…) dejan espacio para que no quede tapado el título */
+  html{scroll-padding-top:72px}
   body{
     font-family:'Manrope', system-ui, sans-serif;
     color: var(--tx-base); background: var(--bg-page);
