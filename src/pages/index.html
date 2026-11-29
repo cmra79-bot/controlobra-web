@@ -113,6 +113,7 @@
 <!-- Fuentes desde el propio sitio (antes Google Fonts, que frenaba el primer pintado ~0,9 s en celular).
      Mismas familias y pesos; el @font-face va en línea para no pedir otro archivo. Ver public/assets/fonts/. -->
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/assets/logo-pelota-120.webp">
 <!-- La captura del dashboard es lo más grande que se ve al abrir (LCP), pero la pinta el
      script de la página: sin esto el navegador la descubre tarde. -->
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/assets/hero/dashboard-640.avif 640w, /assets/hero/dashboard-960.avif 960w, /assets/hero/dashboard-1280.avif 1280w, /assets/hero/dashboard-1920.avif 1920w, /assets/hero/dashboard-2560.avif 2560w" imagesizes="(max-width: 1236px) calc(100vw - 56px), 1180px">
@@ -226,9 +227,9 @@
   @keyframes mPelota{from{background-position:0% 0}to{background-position:100% 0}}
   @media (prefers-reduced-motion: no-preference){
     .fx-pre-brand .lg{position:relative}
-    .fx-pre-brand .lg img{opacity:0}
-    .fx-pre-brand .lg::before{content:""; position:absolute; left:-10%; width:120%; bottom:0; height:175%; pointer-events:none;
-      background:url(/assets/logo-pelota-200.webp) 0 0/6000% 100% no-repeat;
+    .fx-pre-brand .lg.pelota img{opacity:0}
+    .fx-pre-brand .lg.pelota::before{content:""; position:absolute; left:-10%; width:120%; bottom:0; height:175%; pointer-events:none;
+      background:url(/assets/logo-pelota-120.webp) 0 0/6000% 100% no-repeat;
       filter: drop-shadow(0 10px 34px rgba(242,107,31,.45));
       animation: mPelota 2s steps(60, jump-none) .1s 1 both}
   }

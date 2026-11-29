@@ -382,7 +382,17 @@
       '<div class="nm">MANESTRO<small>P · R · O</small></div>' +
       '</div><div class="fx-pre-row"><span class="fx-pre-n">000</span><span class="fx-pre-bar"><i></i></span><span class="fx-pre-t">ERP · IA · OBRA</span></div></div>';
     document.body.appendChild(pre);
-    var n = pre.querySelector('.fx-pre-n'), i0 = performance.now(), DUR = 2150; // lo que dura la pelota que se convierte en el logo (index.html, mPelota)
+    // El logo se ve quieto desde el primer instante. La pelota que se convierte en el logo
+    // (index.html, .lg.pelota / mPelota) solo entra si su tira ya está descargada a tiempo:
+    // si no, antes quedaba un hueco donde va el logo durante toda la intro.
+    var n = pre.querySelector('.fx-pre-n'), i0 = performance.now(), DUR = 1050;
+    var tira = new Image();
+    tira.onload = function () {
+      if (performance.now() - i0 > 350 || !pre.isConnected) return;
+      pre.querySelector('.lg').classList.add('pelota');
+      i0 = performance.now(); DUR = 2150; // lo que dura la pelota
+    };
+    tira.src = '/assets/logo-pelota-120.webp';
     (function count(now) {
       var k = clamp((now - i0) / DUR, 0, 1), e = 1 - Math.pow(1 - k, 3);
       n.textContent = String(Math.round(e * 100)).padStart(3, '0');
