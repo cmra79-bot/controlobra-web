@@ -123,11 +123,31 @@ const otros = MATERIALES.filter((m) => m.slug !== material).slice(0, 6)
 // Además responde a otra intención: quien busca "lista de precios de
 // construcción 2026" no quiere UN precio, quiere la tabla — y esa intención
 // convierte al 10,77% porque el buscador no la puede resolver con un número.
+const MO_DEL_MATERIAL = {
+  block: { slug: 'block', titulo: '¿Cuánto cobran por pegar block?' },
+  pintura: { slug: 'pintura', titulo: '¿Cuánto cobra un pintor por m²?' },
+  piso: { slug: 'pisos', titulo: '¿Cuánto cobran por poner cerámica o porcelanato?' },
+  varilla: { slug: 'acero', titulo: '¿Cuánto cobran por quintal de acero armado?' },
+  'malla-electrosoldada': { slug: 'acero', titulo: '¿Cuánto cobran por colocar el acero?' },
+  cemento: { slug: 'hormigon', titulo: '¿Cuánto cobran por vaciar hormigón?' },
+  gravilla: { slug: 'hormigon', titulo: '¿Cuánto cobran por vaciar hormigón?' },
+  arena: { slug: 'panete', titulo: '¿Cuánto cobran por m² de pañete?' },
+  madera: { slug: 'encofrado', titulo: '¿Cuánto cobran por encofrar?' },
+  cable: { slug: 'electricidad', titulo: '¿Cuánto cobra un electricista por punto?' },
+  tuberia: { slug: 'plomeria', titulo: '¿Cuánto cobra un plomero?' },
+  sanitarios: { slug: 'plomeria', titulo: '¿Cuánto cobran por instalar un inodoro?' },
+  puertas: { slug: 'carpinteria', titulo: '¿Cuánto cobran por instalar una puerta?' },
+  zinc: { slug: 'techos-y-drywall', titulo: '¿Cuánto cobran por poner un techo de zinc?' },
+}
 const categoria = await categoriaDeMaterial(material)
 const CATALOGO = [
   { href: '/precios/resumen/materiales/', titulo: 'Lista completa de precios 2026', emoji: '📋' },
   ...(categoria ? [{ href: `/precios/categoria/${categoria.slug}/`, titulo: `Todos los precios de ${categoria.nombre.toLowerCase()}`, emoji: '🗂️', extra: `${categoria.nProductos} productos` }] : []),
-  { href: '/precios/resumen/mano-de-obra/', titulo: `Precios de ${TIPO_RESUMEN.MANO_OBRA.nombre}`, emoji: TIPO_RESUMEN.MANO_OBRA.emoji },
+  // La mano de obra de ESTE material, si tiene oficio propio; si no, el índice
+  // de mano de obra por oficio (30-nov-2026).
+  MO_DEL_MATERIAL[material]
+    ? { href: `/precios/mano-de-obra/${MO_DEL_MATERIAL[material].slug}/`, titulo: MO_DEL_MATERIAL[material].titulo, emoji: '👷' }
+    : { href: '/precios/mano-de-obra/', titulo: `Precios de ${TIPO_RESUMEN.MANO_OBRA.nombre} por oficio`, emoji: TIPO_RESUMEN.MANO_OBRA.emoji },
   { href: '/precios/resumen/subcontratos/', titulo: `Precios de ${TIPO_RESUMEN.TODO_COSTO.nombre}`, emoji: TIPO_RESUMEN.TODO_COSTO.emoji },
 ]
 ---

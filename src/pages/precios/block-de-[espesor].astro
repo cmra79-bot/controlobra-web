@@ -85,7 +85,7 @@ const categoria = await categoriaDeMaterial('block')
 const CATALOGO = [
   { href: '/precios/resumen/materiales/', titulo: 'Lista completa de precios 2026', emoji: '📋' },
   ...(categoria ? [{ href: `/precios/categoria/${categoria.slug}/`, titulo: `Todos los precios de ${categoria.nombre.toLowerCase()}`, emoji: '🗂️', extra: `${categoria.nProductos} productos` }] : []),
-  { href: '/precios/resumen/mano-de-obra/', titulo: `Precios de ${TIPO_RESUMEN.MANO_OBRA.nombre}`, emoji: TIPO_RESUMEN.MANO_OBRA.emoji },
+  { href: '/precios/mano-de-obra/block/', titulo: '¿Cuánto cobran por pegar block?', emoji: '👷' },
   { href: '/precios/resumen/subcontratos/', titulo: `Precios de ${TIPO_RESUMEN.TODO_COSTO.nombre}`, emoji: TIPO_RESUMEN.TODO_COSTO.emoji },
 ]
 ---

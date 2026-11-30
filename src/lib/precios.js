@@ -534,7 +534,7 @@ function esGalonSuelto(nombre) {
   return /1\s*gl|1gl/.test(n)
 }
 
-const fmtHoy = () => {
+export const fmtHoy = () => {
   const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
     'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
   const d = new Date()
@@ -572,7 +572,7 @@ async function fetchItems(query) {
 }
 
 // Agrupa las filas (una por zona) en productos con precio por zona.
-function agrupar(filas) {
+export function agrupar(filas) {
   const byProd = new Map()
   for (const it of filas) {
     const key = it.codigo || `${it.nombre}|${it.familia_id}|${it.unidad}`
@@ -623,7 +623,7 @@ function extraerEspesor(nombre) {
   return m ? m[1] : null
 }
 
-function mediana(vals) {
+export function mediana(vals) {
   const s = vals.filter(Number.isFinite).slice().sort((a, b) => a - b)
   if (!s.length) return null
   const mid = Math.floor(s.length / 2)
@@ -653,7 +653,7 @@ function statsPorZona(productos) {
 // el único token que queda por probar. Si Google insiste con USD, el paso
 // siguiente es sacar el "$" del todo en respuesta/FAQ/meta y escribir
 // "51 pesos dominicanos". Ver bug-google-precios-como-usd.md.
-const pesos = (v) => Number.isFinite(v)
+export const pesos = (v) => Number.isFinite(v)
   ? `RD$${Math.round(v).toLocaleString('es-DO')}`
   : '—'
 // {m2} = precio típico × unidades por m² (ej. 12.5 blocks por m² de pared).
@@ -1047,9 +1047,20 @@ function titulizar(s) {
 // app redirigen con 301 a estas.
 const MIN_CAT = 3
 
+// El código manda sobre el tipo cuando se contradicen: «M» es material y «O»
+// mano de obra. En la BD hay un material (M0136, «Alambre dulce picado
+// cal.18») marcado como MANO_OBRA, y salía en el resumen y en las páginas de
+// mano de obra como si fuera un trabajo (30-nov-2026). Solo se corrige ese
+// sentido: un «O» marcado como material (O0551, «Cemento Gris») es un código
+// mal puesto, no un tipo mal puesto, y se queda como material.
+function tipoReal(it) {
+  if (it.tipo_recurso === 'MANO_OBRA' && /^M\d/.test(it.codigo || '')) return 'MATERIAL'
+  return it.tipo_recurso
+}
+
 // Memo del catálogo completo (una sola descarga por build).
 let _allPromise = null
-function fetchAll() {
+export function fetchAll() {
   if (!_allPromise) {
     _allPromise = (async () => {
       const out = []
@@ -1066,6 +1077,7 @@ function fetchAll() {
         if (batch.length < 1000) break
       }
       if (!out.length) sinDatos('el catálogo vino vacío (API caída o sin acceso)')
+      for (const it of out) it.tipo_recurso = tipoReal(it)
       return out
     })()
   }
@@ -1073,7 +1085,7 @@ function fetchAll() {
 }
 
 let _famPromise = null
-function fetchFamilias() {
+export function fetchFamilias() {
   if (!_famPromise) {
     _famPromise = (async () => {
       try {
@@ -1092,11 +1104,20 @@ export async function getCategorias() {
   const conteo = new Map()
   for (const it of items) {
     const key = it.familia_id
-    if (!conteo.has(key)) conteo.set(key, { productos: new Set(), tipo: it.tipo_recurso })
-    conteo.get(key).productos.add(it.codigo || it.nombre)
+    if (!conteo.has(key)) conteo.set(key, { productos: new Set(), porTipo: new Map() })
+    const c = conteo.get(key)
+    const prod = it.codigo || it.nombre
+    c.productos.add(prod)
+    if (!c.porTipo.has(it.tipo_recurso)) c.porTipo.set(it.tipo_recurso, new Set())
+    c.porTipo.get(it.tipo_recurso).add(prod)
   }
   const cats = []
-  for (const [famId, { productos, tipo }] of conteo) {
+  for (const [famId, { productos, porTipo }] of conteo) {
+    // El tipo de la categoría es el de la MAYORÍA de sus productos. Antes era
+    // el de la primera fila que llegaba, y como las familias mezclan tipos,
+    // «Equipos y maquinaria» (837 filas de material, 178 de equipos y 42 de
+    // mano de obra) salía etiquetada «Mano de obra» (30-nov-2026).
+    const tipo = [...porTipo].sort((a, b) => b[1].size - a[1].size)[0]?.[0]
     const fam = famById[famId]
     if (!fam) continue
     const n = productos.size
