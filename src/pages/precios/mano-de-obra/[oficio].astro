@@ -1,0 +1,195 @@
+---
+// Una página por oficio de mano de obra (jornales, block, pañete, pisos…).
+// Pedido de Carlos, 30-nov-2026: que TODOS los precios de mano de obra tengan
+// página propia, como las de block y cemento. Las reglas de qué precio va en
+// cada oficio están en src/lib/mano-obra-oficios.js.
+import BotonApp from '../../../components/BotonApp.astro'
+import PrecioLayout from '../../../layouts/PrecioLayout.astro'
+import TablaPrecios from '../../../components/TablaPrecios.astro'
+import CtaCalculadora from '../../../components/CtaCalculadora.astro'
+import AnalisisRelacionados from '../../../components/AnalisisRelacionados.astro'
+import NotaMoneda from '../../../components/NotaMoneda.astro'
+import { analisisQueUsan } from '../../../lib/analisis.js'
+import { isoHoy } from '../../../lib/precios.js'
+import { OFICIOS, getOficio } from '../../../lib/mano-obra.js'
+
+export async function getStaticPaths() {
+  return OFICIOS.map((o) => ({ params: { oficio: o.slug } }))
+}
+
+const { oficio } = Astro.params
+const data = await getOficio(oficio)
+if (!data) return Astro.redirect('/precios/mano-de-obra/')
+const usan = await analisisQueUsan(data.itemIds)
+
+const fmt = (v) => Number.isFinite(v) ? v.toLocaleString('es-DO', { maximumFractionDigits: 0 }) : '—'
+const ruta = `/precios/mano-de-obra/${data.slug}/`
+const APP = `https://precios.controlobra.ai/precios-obra${data.buscar ? `?q=${encodeURIComponent(data.buscar)}` : ''}`
+const pregunta = data.h1.includes('?') ? `${data.h1.split('?')[0]}?` : `¿Cuánto cuesta la mano de obra de ${data.nombre.toLowerCase()} en RD?`
+
+const faqLd = data.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null
+const paginaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `https://controlobra.ai${ruta}`,
+  name: data.seoTitle,
+  description: data.seoDesc,
+  dateModified: isoHoy(),
+  inLanguage: 'es-DO',
+  isPartOf: { '@id': 'https://controlobra.ai/#sitio' },
+}
+const jsonld = faqLd ? [faqLd, paginaLd] : paginaLd
+---
+<PrecioLayout
+  title={data.seoTitle}
+  description={data.seoDesc}
+  canonicalPath={ruta}
+  jsonld={jsonld}
+  breadcrumbs={[
+    { nombre: 'Inicio', path: '/' },
+    { nombre: 'Precios', path: '/precios/' },
+    { nombre: 'Mano de obra', path: '/precios/mano-de-obra/' },
+    { nombre: data.nombre, path: ruta },
+  ]}
+>
+  <nav class="crumb">
+    <a href="/">Inicio</a> <span>›</span> <a href="/precios/">Precios</a> <span>›</span> <a href="/precios/mano-de-obra/">Mano de obra</a> <span>›</span> {data.nombre}
+  </nav>
+
+  <p class="eyebrow">Mano de obra · República Dominicana</p>
+  <h1>{data.h1}</h1>
+  <p class="lead">{data.intro}</p>
+  <BotonApp href={APP} texto="Ver más precios por zona en la app" />
+  <NotaMoneda />
+
+  <div class="badge"><span class="dot"></span> Actualizado {data.actualizado} · {data.productos.length} precios de {data.nombre.toLowerCase()}</div>
+
+  {data.destacados.length > 0 && (
+    <div class="dest">
+      {data.destacados.map((d) => (
+        <div class="dcard">
+          <div class="dl">{d.etiqueta.charAt(0).toUpperCase() + d.etiqueta.slice(1)}</div>
+          <div class="dp tnum">RD${fmt(d.precio)}<span> / {d.unidadTexto}</span></div>
+          <div class="dz">
+            {d.zonas.map((z) => <span style={`--zc:${z.color}`}><i></i>{z.label} {Number.isFinite(z.precio) ? fmt(z.precio) : '—'}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {data.respuesta && (
+    <section class="directa">
+      <h2>{pregunta}</h2>
+      <p set:html={data.respuesta} />
+    </section>
+  )}
+
+  <section>
+    <h2>Todos los precios de {data.nombre.toLowerCase()}</h2>
+    <p class="sub">Precio por trabajo y por zona (Cibao Norte, Sur y Este), el más reciente que reportó la comunidad.</p>
+    <TablaPrecios productos={data.productos} />
+  </section>
+
+  {data.nota && (
+    <section>
+      <h2>Cómo se cobra</h2>
+      <p set:html={data.nota} />
+    </section>
+  )}
+
+  {data.faq.length > 0 && (
+    <section>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        {data.faq.map((f) => (
+          <div class="fq">
+            <h3>{f.q}</h3>
+            <p set:html={f.a} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaCalculadora
+    texto="La mano de obra es solo una parte del total. Estima materiales, mano de obra e indirectos de tu casa o edificio en segundos, con precios reales de República Dominicana."
+    link={APP}
+    linkTexto="o busca cualquier precio de mano de obra ↗"
+  />
+
+  <AnalisisRelacionados titulo={`Partidas que llevan ${data.nombre.toLowerCase()}`} sub="Análisis de precio unitario con su dibujo y lo que incluye." lista={usan.lista} total={usan.total} />
+
+  {data.enlaceGuia && (
+    <section>
+      <h2>Sigue con la guía</h2>
+      <div class="chips"><a class="chip" href={data.enlaceGuia.href}>📘 {data.enlaceGuia.titulo}</a></div>
+    </section>
+  )}
+
+  <section>
+    <h2>Mano de obra de otros oficios</h2>
+    <div class="chips">
+      {data.otros.map((o) => <a class="chip" href={`/precios/mano-de-obra/${o.slug}/`}>{o.emoji} {o.nombre}</a>)}
+      <a class="chip" href="/precios/mano-de-obra/">👷 Todos los oficios</a>
+    </div>
+  </section>
+
+  <p class="disc">Datos aportados por la comunidad de Precios Obra. Referenciales, no cotizaciones formales. Lo que cobra cada persona varía por experiencia, volumen de trabajo, zona y fecha.</p>
+</PrecioLayout>
+
+<style>
+  .crumb { font-size: 12.5px; color: var(--muted); padding-top: 26px; display: flex; gap: 7px; flex-wrap: wrap; }
+  .crumb a { text-decoration: none; }
+  .crumb a:hover { color: var(--brand-deep); }
+  .crumb span { color: var(--line-2); }
+
+  .eyebrow { margin-top: 22px; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--brand-deep); }
+  h1 { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: clamp(28px, 5.4vw, 40px); line-height: 1.1; letter-spacing: -.01em; margin: 10px 0 0; text-wrap: balance; }
+  .lead { font-size: 17px; color: var(--ink-2); margin: 14px 0 0; text-align: justify; text-align-last: left; hyphens: auto; }
+
+  .badge { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; background: var(--fresh-soft); color: var(--fresh); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fresh); }
+
+  /* Precios clave: tarjetas parejas que llenan el ancho, sin huecos. */
+  .dest { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .dcard { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .dl { font-size: 13px; font-weight: 650; color: var(--ink-2); line-height: 1.3; }
+  .dp { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-top: 6px; color: var(--ink); }
+  .dp span { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .dz { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 11.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  @media (max-width: 640px) {
+    .dest { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dcard { padding: 10px 12px; }
+    .dl { font-size: 12.5px; }
+    .dp { font-size: 21px; margin-top: 4px; }
+    .dp span { font-size: 11.5px; }
+    .dz { font-size: 10.5px; gap: 2px 8px; }
+  }
+  .dz i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--zc); margin-right: 4px; }
+
+  section { margin-top: 36px; }
+  h2 { font-size: 21px; letter-spacing: -.02em; margin: 0 0 4px; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  p { margin: 0 0 14px; text-align: justify; text-align-last: left; hyphens: auto; }
+
+  .directa { border-left: 3px solid var(--brand); padding-left: 18px; }
+  .directa p { font-size: 16px; line-height: 1.6; margin: 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--ink); background: var(--paper); transition: border-color .15s, color .15s; }
+  .chip:hover { border-color: var(--brand); color: var(--brand-deep); }
+
+  .faq { display: flex; flex-direction: column; gap: 14px; }
+  .fq h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; letter-spacing: -.01em; }
+  .fq p { margin: 0; color: var(--ink-2); }
+  strong { font-weight: 700; }
+
+  .disc { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 26px; }
+</style>

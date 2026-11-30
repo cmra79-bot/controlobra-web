@@ -5,6 +5,7 @@ import TablaPrecios from '../../../components/TablaPrecios.astro'
 import CtaCalculadora from '../../../components/CtaCalculadora.astro'
 import { TIPO_RESUMEN, getTopPorTipo, TIPOS } from '../../../lib/precios.js'
 import NotaMoneda from '../../../components/NotaMoneda.astro'
+import { getOficios } from '../../../lib/mano-obra.js'
 
 export async function getStaticPaths() {
   return Object.values(TIPO_RESUMEN).map((v) => ({ params: { tipo: v.slug } }))
@@ -17,6 +18,9 @@ if (!data) return Astro.redirect('/precios/')
 const est = TIPOS[data.tipo] || TIPOS.MATERIAL
 const title = data.seoTitle
 const description = `${data.intro} ${data.mostrados} de ${data.total} ${data.nombre} con precio por zona.`
+
+// En el resumen de mano de obra, la salida a cada oficio (30-nov-2026).
+const oficios = tipo === 'mano-de-obra' ? await getOficios() : []
 
 // Enlaces a los otros resúmenes por tipo.
 const otros = Object.values(TIPO_RESUMEN).filter((v) => v.slug !== tipo)
@@ -47,6 +51,16 @@ const APP = 'https://precios.controlobra.ai/precios-obra'
     <a class="ver-todos" href={APP}>Ver los {data.total} precios de {data.nombre} en la app ↗</a>
   </section>
 
+  {oficios.length > 0 && (
+    <section>
+      <h2>Mano de obra por oficio</h2>
+      <p class="sub">Todos los precios de cada trabajo, con su respuesta directa y su precio por zona.</p>
+      <div class="chips">
+        {oficios.map((o) => <a class="chip" href={`/precios/mano-de-obra/${o.slug}/`}>{o.emoji} {o.nombre} <small>{o.n}</small></a>)}
+      </div>
+    </section>
+  )}
+
   <CtaCalculadora />
 
   <section>
@@ -63,6 +77,7 @@ const APP = 'https://precios.controlobra.ai/precios-obra'
 </PrecioLayout>
 
 <style>
+  .chip small { color: var(--muted); font-size: 11.5px; font-family: 'JetBrains Mono', monospace; }
   .crumb { font-size: 12.5px; color: var(--muted); padding-top: 26px; display: flex; gap: 7px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; }
   .crumb a { text-decoration: none; }
   .crumb a:hover { color: var(--brand-deep); }

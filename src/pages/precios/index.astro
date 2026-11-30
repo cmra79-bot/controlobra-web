@@ -71,7 +71,7 @@ const videoLd = {
       {ORDEN_TIPOS.filter((t) => TIPO_RESUMEN[t]).map((t) => {
         const v = TIPO_RESUMEN[t]; const s = TIPOS[t] || {}
         return (
-          <a class="tcard" href={`/precios/resumen/${v.slug}/`} style={`--tc:${s.color};--tb:${s.bg}`}>
+          <a class="tcard" href={t === 'MANO_OBRA' ? '/precios/mano-de-obra/' : `/precios/resumen/${v.slug}/`} style={`--tc:${s.color};--tb:${s.bg}`}>
             <span class="tc-emoji">{v.emoji}</span>
             <span class="tc-nombre">{v.nombre.charAt(0).toUpperCase() + v.nombre.slice(1)}</span>
             <span class="tc-go">Ver precios →</span>
