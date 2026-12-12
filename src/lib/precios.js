@@ -66,8 +66,11 @@ export const MATERIALES = [
     unidad: 'funda',
     // 18-oct-2026 · misma lógica que block: vender la herramienta, no el dato.
     h1: 'Calculadora de cemento: cuántas fundas necesitas y precio por zona en RD',
-    seoTitle: '¿Cuánto cuesta una funda de cemento en RD? Calculadora + precio · {mes}',
-    seoDesc: 'Calcula cuántas fundas de cemento necesitas para tu concreto y cuánto te sale en RD$. Precio de gris (94 lb) y blanco por zona, con comparador. Datos de la comunidad.',
+    // 12-dic-2026 · Plan Google fase 6 (CTR), segunda página tras block.
+    // Base 22-nov→11-dic: 6,24k impresiones, CTR 0,5 %, posición 5,2.
+    // Revisar ~2-ene-2027 en Search Console (coincidencia exacta de la página).
+    seoTitle: 'Precio del cemento en RD: funda gris y blanco por zona | Precios Obra',
+    seoDesc: 'Cuánto cuesta la funda de cemento gris (94 lb) y blanco hoy en cada zona de RD, cuántas fundas lleva 1 m³ de concreto y cuánto te sale. Compara suplidores gratis. Actualizado {mes}.',
     intro: 'Precio de la funda de cemento gris y blanco en República Dominicana, por zona (Cibao Norte, Sur y Este) y por presentación, según los reportes de la comunidad de Precios Obra. El cemento es el material líder de toda obra: representa más del 90% del uso en construcción.',
     porque: 'El precio de la funda de cemento en RD depende de la zona (el flete lo encarece lejos de las plantas del Cibao y el Gran Santo Domingo), la presentación (gris de 94 lb, blanco de 40 kg) y el volumen de compra: comprar por palé o camión baja el precio por funda entre 5% y 12%.',
     // "cuanto cuesta una funda de cemento en rd" — 26 impresiones, posición 10.9
