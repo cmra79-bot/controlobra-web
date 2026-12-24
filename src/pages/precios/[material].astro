@@ -5,6 +5,7 @@ import TablaPrecios from '../../components/TablaPrecios.astro'
 import CtaCalculadora from '../../components/CtaCalculadora.astro'
 import CalculadoraInline from '../../components/CalculadoraInline.astro'
 import AnalisisRelacionados from '../../components/AnalisisRelacionados.astro'
+import { masConsultadosSin } from '../../lib/mas-consultados.js'
 import { analisisQueUsan } from '../../lib/analisis.js'
 import { MATERIALES, getMaterial, isoHoy, categoriaDeMaterial, TIPO_RESUMEN } from '../../lib/precios.js'
 import NotaMoneda from '../../components/NotaMoneda.astro'
@@ -288,6 +289,15 @@ const CATALOGO = [
       </div>
     </section>
   )}
+
+  <section>
+    <h2>Lo más consultado en Precios Obra</h2>
+    <div class="chips">
+      {masConsultadosSin(Astro.url.pathname).map((m) => (
+        <a class="chip" href={m.href}>{m.emoji} {m.titulo}</a>
+      ))}
+    </div>
+  </section>
 
   <section>
     <h2>Ver el catálogo completo</h2>

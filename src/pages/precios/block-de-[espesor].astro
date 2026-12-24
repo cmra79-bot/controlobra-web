@@ -1,5 +1,6 @@
 ---
 import BotonApp from '../../components/BotonApp.astro'
+import { masConsultadosSin } from '../../lib/mas-consultados.js'
 import PrecioLayout from '../../layouts/PrecioLayout.astro'
 import TablaPrecios from '../../components/TablaPrecios.astro'
 import CtaCalculadora from '../../components/CtaCalculadora.astro'
@@ -194,6 +195,15 @@ const CATALOGO = [
       </div>
     </section>
   )}
+
+  <section>
+    <h2>Lo más consultado en Precios Obra</h2>
+    <div class="chips">
+      {masConsultadosSin(Astro.url.pathname).map((m) => (
+        <a class="chip" href={m.href}>{m.emoji} {m.titulo}</a>
+      ))}
+    </div>
+  </section>
 
   <section>
     <h2>Ver el catálogo completo</h2>

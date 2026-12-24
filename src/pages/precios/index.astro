@@ -1,5 +1,6 @@
 ---
 import PrecioLayout from '../../layouts/PrecioLayout.astro'
+import { masConsultadosSin } from '../../lib/mas-consultados.js'
 import { MATERIALES, getMaterial, getCategorias, getStats, getProvincias, TIPOS, ORDEN_TIPOS, TIPO_RESUMEN, ZONAS } from '../../lib/precios.js'
 import NotaMoneda from '../../components/NotaMoneda.astro'
 import VideoPreciosObra from '../../components/VideoPreciosObra.astro'
@@ -102,6 +103,15 @@ const videoLd = {
     </div>
     <span class="gb-go">Leer la guía →</span>
   </a>
+
+  <section>
+    <h2>Lo más consultado en Precios Obra</h2>
+    <div class="chips">
+      {masConsultadosSin(Astro.url.pathname).map((m) => (
+        <a class="chip" href={m.href}>{m.emoji} {m.titulo}</a>
+      ))}
+    </div>
+  </section>
 
   <section>
     <h2>Todas las categorías</h2>
