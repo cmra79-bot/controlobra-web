@@ -107,8 +107,12 @@ export const MATERIALES = [
     unidad: 'quintal',
     // 18-oct-2026 · misma lógica: la IA ya da el precio, el h1 vende la herramienta.
     h1: 'Varilla de acero en RD: precio por quintal y calculadora de cuánto acero lleva tu obra',
-    seoTitle: '¿A cómo está el quintal de varilla en RD? Calculadora + precio · {mes}',
-    seoDesc: 'Precio de la varilla por quintal (qq), libra y unidad en RD$, por calibre (3/8", 1/2", 5/8") y zona. Calcula cuánto acero necesitas. Datos de la comunidad.',
+    // 24-dic-2026 · Plan Google fase 6 (CTR), decisión de Carlos (puntos 1–4).
+    // Base 25-nov→22-dic: 10.800 impr., CTR 1,3 %, pos 4,0. Casi todas las
+    // consultas son por QUINTAL («precio del quintal de varilla en rd» 162
+    // impr. a 0,6 %), así que el título arranca con esa palabra.
+    seoTitle: 'Quintal de varilla en RD: precio de 3/8", 1/2" y 5/8" hoy | Precios Obra',
+    seoDesc: 'A cómo está el quintal de varilla hoy en cada zona de RD: precio por qq, libra y unidad de 3/8", 1/2" y 5/8", y cuánto acero lleva tu obra. Compara suplidores gratis. Actualizado {mes}.',
     intro: 'Precio de la varilla de acero de refuerzo en República Dominicana, por quintal (qq), por libra y por unidad, y por zona (Cibao Norte, Sur y Este). La varilla de acero es uno de los insumos que más pesa en el costo de una estructura, y en RD se cotiza sobre todo por quintal.',
     porque: 'El precio de la varilla de acero en RD sigue de cerca el acero internacional y el dólar, y varía por calibre (3/8", 1/2", 5/8"), por grado (40 o 60), por zona y por cantidad. La varilla se vende por quintal (peso) y por unidad (varillas de 20 pies), así que conviene comparar el precio por quintal y por libra antes de comprar. Además de la varilla, el acero incluye las mallas electrosoldadas (para losas de techo y pisos) y los perfiles metálicos.',
     // "a cómo está el quintal de varilla" (31, pos 11.1) y "precio del quintal
@@ -829,8 +833,16 @@ export async function getBlockPorEspesor(espesor) {
     nombre: `Block de ${espesor}"`,
     unidad: 'unidad',
     h1: `Precio del block de ${espesor}" en República Dominicana`,
-    seoTitle: `¿A cómo está el block de ${espesor}" en RD? Precio actualizado · ${mes}`,
-    seoDesc: `Precio del block de ${espesor}" hoy en RD, en pesos dominicanos (RD$), por zona. Se usa para ${uso}. Datos de la comunidad, actualizados a diario.`,
+    // 24-dic-2026 · Plan Google fase 6 (CTR), decisión de Carlos (puntos 1–4).
+    // Base 25-nov→22-dic: block de 8 2.349 impr., CTR 0,4 %, pos 6,3; block
+    // de 6 1.443 / 0,7 % / 5,1; block de 4 672 / 0,1 % / 6,8. El precio en el
+    // título responde la consulta («a cómo está el block de 8») desde Google.
+    seoTitle: Number.isFinite(tipico)
+      ? `Precio del block de ${espesor}" en RD hoy: ${pesos(tipico)} por zona | Precios Obra`
+      : `Precio del block de ${espesor}" en RD hoy, por zona | Precios Obra`,
+    seoDesc: Number.isFinite(minPrecio)
+      ? `Cuánto cuesta el block de ${espesor}" hoy en cada zona de RD (desde ${pesos(minPrecio)}), cuántos lleva 1 m² de pared y cuánto te sale. Compara suplidores gratis. Actualizado ${mes}.`
+      : `Cuánto cuesta el block de ${espesor}" hoy en cada zona de RD, cuántos lleva 1 m² de pared y cuánto te sale. Compara suplidores gratis. Actualizado ${mes}.`,
     intro: `Precio del block de ${espesor}" en República Dominicana por zona, según los reportes de la comunidad de Precios Obra. Se usa principalmente en ${uso}.`,
     porque: `El precio del block de ${espesor}" en RD varía por resistencia, por zona y por cantidad — comprar al por mayor o en la bloquera más cercana suele salir más barato que traerlo de lejos.`,
     tipico, minPrecio, maxPrecio, nProductos: productos.length,
